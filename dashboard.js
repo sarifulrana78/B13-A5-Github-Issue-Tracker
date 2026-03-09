@@ -15,3 +15,100 @@ renderIssues()
 updateCounts()
 }
 loadIssues()
+
+function renderIssues()
+{
+container.innerHTML = ""
+let filtered = issues.filter(issue => {
+
+if(currentTab === "all") return true
+return issue.status.toLowerCase() === currentTab
+
+})
+document.getElementById("issueCount").innerText = filtered.length
+
+filtered.forEach(issue => {
+
+const status = issue.status.toLowerCase()
+
+const border = status === "closed"
+? "border-purple-500"
+: "border-green-500"
+
+const icon = status === "closed"
+? `<div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">✓</div>`
+: `<div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">○</div>`
+
+
+let priorityColor = "bg-gray-200 text-gray-600"
+
+if(issue.priority.toLowerCase() === "high")
+priorityColor = "bg-red-100 text-red-500"
+
+if(issue.priority.toLowerCase() === "medium")
+priorityColor = "bg-yellow-100 text-yellow-600"
+
+if(issue.priority.toLowerCase() === "low")
+priorityColor = "bg-gray-200 text-gray-600"
+
+
+let labels = ""
+
+if(issue.labels)
+{
+issue.labels.forEach(label=>{
+
+if(label.toLowerCase().includes("good first issue"))
+return
+
+let color="bg-orange-100 text-orange-600"
+
+if(label.toLowerCase().includes("bug"))
+color="bg-red-100 text-red-500"
+
+if(label.toLowerCase().includes("enhancement"))
+color="bg-green-100 text-green-600"
+
+labels += `<span class="${color} text-xs px-2 py-1 rounded-full font-semibold">${label}</span>`
+
+})
+}
+
+const card = `
+<div
+class="bg-white border-t-4 ${border} p-5 rounded-lg shadow cursor-pointer hover:shadow-md flex flex-col gap-3"
+onclick="openModal(${issue._id || issue.id})"
+>
+
+<div class="flex justify-between">
+
+${icon}
+
+<span class="text-xs px-3 py-1 rounded-full ${priorityColor} font-semibold">
+${issue.priority}
+</span>
+
+</div>
+
+<h3 class="font-semibold text-lg text-gray-800">
+${issue.title}
+</h3>
+<p class="text-sm text-gray-500">
+${issue.description || ""}
+</p>
+<div class="flex gap-2 flex-wrap">
+${labels}
+</div>
+<div class="border-t pt-3 text-sm text-gray-500">
+<div>
+#${issue.id || issue._id} by ${issue.author}
+</div>
+<div>
+${new Date(issue.createdAt).toLocaleDateString()}
+</div>
+</div>
+</div>
+`
+container.innerHTML += card
+})
+}
