@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-lg shadow-md w-96 text-center">
+
+<img
+src=".//assets//github-logo.png"
+class="w-24 h-24 mx-auto mb-4"
+alt="GitHub Logo"
+/>
+
+<h1 class="text-2xl font-bold mb-2">
+GitHub Issue Tracker
+</h1>
+
+<p class="text-gray-500 mb-6">
+Sign in to manage your issues
+</p>
+
+<form id="loginForm" class="space-y-4 text-left">
+<label class="text-sm text-gray-600">Username</label>
+<input
+id="username"
+type="text"
+placeholder="Enter Username"
+class="w-full border p-2 rounded"
+/>
+<p class="text-xs text-purple-600">Default: admin</p>
+<label class="text-sm text-gray-600">Password</label>
+<input
+id="password"
+type="password"
+placeholder="Enter Password"
+class="w-full border p-2 rounded"
+/>
+<p class="text-xs text-purple-600">Default: admin123</p>
+<button
+class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2 rounded mt-2"
+>
+Sign In
+</button>
+</form>
+<div class="mt-6 text-sm text-gray-600 border-t pt-4">
+<p class="text-gray-400 text-xs mb-2">Demo Credentials:</p>
+<p><b>Username:</b> admin</p>
+<p><b>Password:</b> admin123</p>
+</div>
+</div>
+<script src="auth.js"></script>
+
+</body>
+</html>
