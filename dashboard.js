@@ -112,3 +112,12 @@ ${new Date(issue.createdAt).toLocaleDateString()}
 container.innerHTML += card
 })
 }
+function updateCounts()
+{
+document.getElementById("countAll").innerText = issues.length
+document.getElementById("countOpen").innerText =
+issues.filter(i=>i.status==="open").length
+document.getElementById("countClosed").innerText =
+issues.filter(i=>i.status==="closed").length
+
+}
