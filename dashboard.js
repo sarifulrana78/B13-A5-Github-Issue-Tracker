@@ -121,3 +121,17 @@ document.getElementById("countClosed").innerText =
 issues.filter(i=>i.status==="closed").length
 
 }
+
+document.querySelectorAll(".tab").forEach(btn=>{
+btn.onclick=function(){
+currentTab=this.dataset.tab
+renderIssues()
+}
+})
+
+
+document.getElementById("searchBtn").onclick=function(){
+let text=document.getElementById("searchInput").value
+loadIssues(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${text}`)
+}
+
