@@ -59,6 +59,48 @@ class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"
 ></div>
 </div>
 
+<div
+id="modal"
+class="hidden fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center"
+>
+<div class="bg-white rounded-xl w-[640px] p-8">
+<h2 id="modalTitle" class="text-3xl font-bold mb-3"></h2>
+<div class="flex gap-3 items-center text-gray-500 mb-4">
+<span id="modalStatus"
+class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">
+Opened
+</span>
+<span id="modalAuthor"></span>
+<span id="modalDate"></span>
+</div>
+<div id="modalLabels" class="flex gap-2 mb-5"></div>
+<p id="modalDescription" class="text-gray-600 mb-6"></p>
+<div class="bg-gray-100 p-4 rounded flex justify-between items-center">
+<div>
+<p class="text-sm text-gray-500">Assignee</p>
+<p id="modalAssignee" class="font-semibold text-lg"></p>
+</div>
+<div>
+<p class="text-sm text-gray-500">Priority</p>
+<span
+id="modalPriority"
+class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold"
+>
+High
+</span>
+</div>
+</div>
+<div class="flex justify-end mb-10">
+<button
+id="closeModal"
+class="bg-purple-600 text-white px-6 py-2 rounded-md"
+>
+Close
+</button>
+</div>
+</div>
+</div>
+
 <script src="dashboard.js"></script>
 </body>
 </html> 
