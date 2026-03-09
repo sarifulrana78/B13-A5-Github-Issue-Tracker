@@ -135,3 +135,45 @@ let text=document.getElementById("searchInput").value
 loadIssues(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${text}`)
 }
 
+async function openModal(id)
+{
+const modal=document.getElementById("modal")
+modal.classList.remove("hidden")
+
+const res=await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`)
+
+const data=await res.json()
+const issue=data.data || data
+
+document.getElementById("modalTitle").innerText=issue.title
+document.getElementById("modalDescription").innerText=issue.description
+document.getElementById("modalAuthor").innerText="Opened by "+issue.author
+document.getElementById("modalDate").innerText=new Date(issue.createdAt).toLocaleDateString()
+document.getElementById("modalAssignee").innerText=issue.author
+document.getElementById("modalPriority").innerText=issue.priority
+
+
+const statusBadge=document.getElementById("modalStatus")
+if(issue.status.toLowerCase()==="closed")
+{
+statusBadge.innerText="Closed"
+statusBadge.className="bg-purple-500 text-white text-xs px-3 py-1 rounded-full"
+}
+else
+{
+statusBadge.innerText="Opened"
+statusBadge.className="bg-green-500 text-white text-xs px-3 py-1 rounded-full"
+}
+let labels=""
+if(issue.labels)
+{
+issue.labels.forEach(l=>{
+labels+=`<span class="bg-gray-200 px-2 py-1 rounded text-xs">${l}</span>`
+})
+}
+ document.getElementById("modalLabels").innerHTML=labels
+}
+document.getElementById("closeModal").onclick=function(){
+document.getElementById("modal").classList.add("hidden")
+}
+
